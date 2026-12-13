@@ -4,10 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>横手 優一郎</title>
-  <meta name="description" content="横手 優一郎（鹿児島大学大学院 理工学研究科 情報科学専攻）。AIの安全性と、ヒューマノイドロボットの開発に取り組んでいます。">
+  <meta name="description" content="横手 優一郎（鹿児島大学大学院 理工学研究科 情報科学専攻）．AIの安全性と，人型ロボットの開発に取り組んでいます．">
   <meta property="og:title" content="横手 優一郎">
-  <meta property="og:description" content="AIの安全性と、ヒューマノイドロボットの開発に取り組んでいます。">
+  <meta property="og:description" content="AIの安全性と，人型ロボットの開発に取り組んでいます．">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yuichiro-yokote.github.io/">
+  <meta property="og:image" content="https://yuichiro-yokote.github.io/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="ja" href="https://yuichiro-yokote.github.io/">
+  <link rel="alternate" hreflang="en" href="https://yuichiro-yokote.github.io/en.html">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -21,18 +28,24 @@
             鹿児島大学大学院 理工学研究科 情報科学専攻 修士1年（2028年3月修了見込み）<br>
             <a href="https://mediaeng.ibe.kagoshima-u.ac.jp/">メディア情報工学研究室</a>
           </p>
-          <p class="tagline">AIの安全性と、ヒューマノイドロボットの開発に取り組んでいます。</p>
+          <p class="tagline">AIの安全性と，人型ロボットの開発に取り組んでいます．</p>
+          <p class="hero-links">
+            <a href="https://github.com/yuichiro-yokote">GitHub</a>
+            <a href="https://www.jstage.jst.go.jp/article/pjsai/JSAI2026/0/JSAI2026_1M5GS11x04/_article/-char/ja/">研究の詳細（JSAIの予稿）</a>
+            <a href="en.html" lang="en" hreflang="en">English</a>
+          </p>
         </div>
-        <img class="mascot" src="mascot.svg" alt="" width="128" height="152">
+        <img class="mascot" src="mascot.svg" alt="" width="192" height="152">
       </div>
       <nav class="toc" aria-label="ページ内リンク">
         <a href="#about">自己紹介</a>
         <a href="#research">研究</a>
         <a href="#publications">発表・受賞</a>
         <a href="#experience">経験</a>
-        <a href="#video">動画</a>
+        <a href="#works">開発したアプリ</a>
         <a href="#skills">スキル</a>
-        <a href="#contact">連絡先</a>
+        <a href="#history">経歴</a>
+        <a href="#hobby">趣味</a>
       </nav>
     </div>
   </header>
@@ -40,14 +53,85 @@
   <main class="wrap">
     <section id="about">
       <h2>自己紹介</h2>
-      <p>研究では、画像にわずかなノイズを加えるだけでAIが誤認識する脆弱性を扱ってきました。</p>
-      <p>また、ヒューマノイドロボットの研究開発ではカメラの画像から動作を決めており、この脆弱性がそのままフィジカルAIの誤った動きにつながりうると気づきました。</p>
-      <p>人のそばで動くロボットを安心して使えるように、AIの安全性とロボット開発の両方に取り組んでいます。</p>
+      <p>研究では，画像にわずかなノイズを加えるだけでAIが誤認識する脆弱性を扱ってきました．</p>
+      <p>また，人型ロボットの研究開発ではカメラの画像から動作を決めており，この脆弱性がそのままフィジカルAIの誤った動きにつながりうると気づきました．</p>
+      <p>人のそばで動くロボットを安心して使えるように，AIの安全性とロボット開発の両方に取り組んでいます．</p>
     </section>
 
     <section id="research">
       <h2>研究</h2>
-      <p>画像認識AIは、人には気づけないほど小さなノイズで誤認識してしまうことがあります。AIの内部の情報が見えない条件でも使える防御として、入力に加えるだけで誤認識を正す「防御用のノイズ」を研究しています。</p>
+      <p class="lead">AIの仕組みが公開されていない条件で，画像認識AIを攻撃から守る</p>
+      <p class="result-line">1枚の防御用ノイズを，画像が送られるたびに違う位置へ重ねて守る方法を考えました．AIの構造や内部の数値を知らなくてよく，AIを学習し直す必要もないため，すでに運用しているAIにも後から加えられます．代表的な攻撃を受けたときの正解率は，0.09% から 52.74% に上がりました．<a href="#result">結果の表</a></p>
+
+      <h3>何が問題か</h3>
+      <p>画像認識AIは，人の目には分からないほど小さなノイズを画像に加えるだけで，誤った答えを返すことがあります．顔認証や車載カメラなど，身近なAIにとっても脅威です．実際のサービスでは，AIの構造や，学習で決まった内部の数値（重み）は公開されていないことが多いものの，攻撃者は画像を少しずつ変えて何度も送り，返ってくる答えを手がかりに，ノイズを組み立てることができます．一方，既存の防御の多くは，AIの構造や重みを知っていることか，AIを学習し直すことを前提としており，すでに運用しているAIには使いにくいという課題があります．そこで本研究では，AIを学習し直さず，入力側の処理だけで攻撃を妨げる防御を目指しています．</p>
+
+      <h3>どう守るか</h3>
+      <p>どの画像にも共通して使う防御用のノイズを1枚，あらかじめ進化計算（生物の進化をまねた最適化の方法）で作っておきます．AIを使うときは，画像が送られるたびに，このノイズを画像の異なる位置に重ねてからAIに渡します．同じ画像を送っても答えが毎回わずかに変わるため，攻撃者は「攻撃用のノイズをどう変えれば誤った答えに近づくか」という手がかりを得にくくなります．入力にノイズを重ねるだけなので，守る対象のAIを作り直す必要はありません．</p>
+
+      <figure class="flowfig">
+        <div class="flow" role="img" aria-label="本手法の流れ">
+          <div class="flow-step">
+            <img src="img/fig-attacker.webp" width="288" height="288" alt="フードをかぶり，ノートPCに向かう攻撃者">
+            <p class="flow-label">攻撃者</p>
+            <p>画像を少しずつ変えて，何度も送る</p>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"></div>
+          <div class="flow-step">
+            <picture>
+              <source srcset="img/fig-attack-still.webp" media="(prefers-reduced-motion: reduce)">
+              <img src="img/fig-attack.webp" width="288" height="288" alt="ワシの写真に，淡い色の格子状の攻撃用ノイズが重なった画像．ノイズが毎回変わる">
+            </picture>
+            <p class="flow-label">攻撃用の画像</p>
+            <p>少しずつ更新される</p>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"></div>
+          <div class="flow-step flow-main">
+            <img src="img/fig-method.webp" width="288" height="288" alt="1枚の防御用ノイズと，上下左右に動かすことを示す矢印">
+            <p class="flow-label">本手法</p>
+            <p>1枚の防御用ノイズを，毎回違う位置へ重ねる</p>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"></div>
+          <div class="flow-step">
+            <picture>
+              <source srcset="img/fig-defended-still.webp" media="(prefers-reduced-motion: reduce)">
+              <img src="img/fig-defended.webp" width="288" height="288" alt="攻撃用の画像に防御用ノイズが重なっている．その位置が毎回変わる">
+            </picture>
+            <p class="flow-label">ノイズを重ねた画像</p>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"></div>
+          <div class="flow-step">
+            <picture>
+              <source srcset="img/fig-model-still.webp" media="(prefers-reduced-motion: reduce)">
+              <img src="img/fig-model.webp" width="288" height="288" alt="ニューラルネットワークを表す丸と線">
+            </picture>
+            <p class="flow-label">画像認識AI</p>
+            <p>答えが毎回わずかに変わり，手がかりを与えにくい</p>
+          </div>
+        </div>
+        <div class="flow-loop" aria-hidden="true"></div>
+        <p class="flow-loop-label">↺ AIの答えを手がかりに画像を変え，また送る．これを何千回も繰り返す</p>
+        <figcaption>ノイズは説明のために描いたもので，実際のノイズとは異なります．</figcaption>
+      </figure>
+
+      <h3 id="result">結果</h3>
+      <p>画像分類の標準的なデータセットであるCIFAR-10と，公開されている学習済みのモデルで評価しました．代表的な攻撃であるSquare Attackで2,500回送ると，防御がない場合，正しく答えられる画像の割合（正解率）は0.09%まで下がります．本手法を使うと，攻撃がないときの正解率を93.89%に保ちつつ，攻撃を受けた後も52.74%を保てました．</p>
+      <div class="table-wrap">
+        <table>
+          <caption>CIFAR-10での正解率（%）．2026年度 人工知能学会全国大会の予稿の表1より</caption>
+          <thead>
+            <tr><th></th><th>攻撃なし</th><th>Square Attack<br><span class="th-sub">2,500回</span></th><th>HopSkipJump<br>Attack<br><span class="th-sub">20,000回</span></th></tr>
+          </thead>
+          <tbody>
+            <tr><th>防御なし</th><td>94.78</td><td>0.09</td><td>50.54</td></tr>
+            <tr><th>本手法</th><td>93.89</td><td>52.74</td><td>75.74</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>ノイズの位置をずらす発想から，ノイズの作り方の設計，実験までを，指導教員と議論しながら自身で進めてきました．現在は，比べる条件をそろえた評価や，より大きな画像データセットでの評価を進めています．</p>
+      <p class="links">詳しくは：
+        <a href="https://www.jstage.jst.go.jp/article/pjsai/JSAI2026/0/JSAI2026_1M5GS11x04/_article/-char/ja/">予稿（J-STAGE）</a>
+      </p>
     </section>
 
     <section id="publications">
@@ -68,7 +152,8 @@
           <span class="award">情報処理学会 第88回全国大会 学生奨励賞</span>
           <span class="authors"><b>横手 優一郎</b>, 堀之内 響, 秋本 一樹, 森本 文哉, 小野 智司</span>
           <span class="title">「普遍的防御摂動を用いた再攻撃型敵対的防御の基礎検討 - 正常事例と敵対的事例を活用した摂動の設計 -」</span>
-          <span class="venue">情報処理学会 第88回全国大会, 2026年3月</span>
+          <span class="venue">情報処理学会 第88回全国大会, 2026年3月（学生セッションの講演者 約1300名のうち299名が受賞）</span>
+          <span class="venue">この受賞により，鹿児島大学大学院 理工学研究科 研究科長賞を受賞（2026年10月）</span>
           <span class="links">
             <a class="src" href="https://www.ipsj.or.jp/award/taikaigakusei.html">受賞者一覧</a> ／
             <a class="src" href="https://www.eng.kagoshima-u.ac.jp/2026/06/29/20260629topic/">鹿児島大学工学部ニュース</a>
@@ -86,12 +171,12 @@
     <section id="experience">
       <h2>経験</h2>
       <article class="job">
-        <h3>ヒューマノイドの動作学習 <span class="role">アルバイト</span></h3>
+        <h3>トヨタ車体研究所 人型ロボットの研究開発 <span class="role">アルバイト</span></h3>
         <p class="period">2025年12月〜現在</p>
         <ul>
-          <li>ヒューマノイドロボット Unitree G1 に、強化学習で踊り（おはら節）を学習させる開発に携わりました。G1は第62回霧島国分夏まつり（2026年7月18日）でおはら節を披露しました（<a href="#video">動画</a>）。</li>
+          <li>鹿児島の民謡「おはら節」を踊る人型ロボットの開発に携わりました．職員の踊りの動きをデータにして，ロボットの踊りを作っています．このロボットは，第62回霧島国分夏まつり（2026年7月18日）の総踊りで，おはら節を披露しました（<a href="#video">動画</a>）．</li>
           <li>
-            Orbohとの共同プロジェクトで、ヒューマノイドによるオクラの収穫をめざすPoC（実証プロジェクト）に参加しています。
+            トヨタ車体研究所とOrbohの共同実証で，人型ロボットによるオクラの収穫をめざすPoC（実証プロジェクト）に参加しています．
             <span class="links">公開情報：
               <a href="https://prtimes.jp/main/html/rd/p/000000003.000187244.html">Orbohの実証レポート（PR TIMES, 2026年9月29日）</a> ／
               <a href="https://robotstart.info/article/2026/09/29/382459.html">ロボスタ</a>
@@ -99,47 +184,169 @@
           </li>
         </ul>
       </article>
+      <div id="video" class="video-block">
+        <p class="video-title">霧島国分夏まつりで，おはら節を踊る人型ロボット（1分48秒ごろから）</p>
+        <div class="video">
+          <iframe src="https://www.youtube-nocookie.com/embed/21lZlcV9zcI?start=108"
+                  title="霧島国分夏まつりでおはら節を披露する人型ロボット（KTS鹿児島テレビ）"
+                  loading="lazy"
+                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen></iframe>
+        </div>
+        <p class="links">報道：
+          <a href="https://www.youtube.com/watch?v=21lZlcV9zcI&amp;t=108s">KTS鹿児島テレビ（YouTube）</a>
+        </p>
+      </div>
+
+      <article class="job">
+        <h3>GMOインターネットグループ AIロボティクスインターンシップ <span class="role">長期インターン</span></h3>
+        <p class="period">2026年9月（1か月）</p>
+        <ul>
+          <li>グループ研究開発本部で，人型ロボットのバランス制御を伴う動作の学習に取り組みました．</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <h3>富士通 セキュリティサイエンス研究所 <span class="role">長期インターン</span></h3>
+        <p class="period">2026年10月〜11月</p>
+        <ul>
+          <li>「AIエージェントおよびフィジカルAI向けセキュリティの研究開発」をテーマに，フィジカルAI（ロボットなど，現実の世界で動くAI）のリスクの検証に取り組みました．</li>
+        </ul>
+      </article>
     </section>
 
-    <section id="video">
-      <h2>動画</h2>
-      <p class="video-title">霧島国分夏まつりで、おはら節を踊るG1</p>
-      <div class="video">
-        <iframe src="https://www.youtube-nocookie.com/embed/21lZlcV9zcI"
-                title="霧島国分夏まつりでおはら節を披露するヒューマノイドロボット（KTS鹿児島テレビ）"
-                loading="lazy"
-                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
-      </div>
-      <p class="links">報道：
-        <a href="https://www.youtube.com/watch?v=21lZlcV9zcI">KTS鹿児島テレビ（YouTube）</a>
-      </p>
+    <section id="works">
+      <h2>開発したアプリ</h2>
+      <ul class="works">
+        <li>
+          <h3><a href="https://github.com/yuichiro-yokote/kagoshima-ai-guide">かごしまAIガイド</a> <span class="role">チーム（4人）</span></h3>
+          <p>鹿児島を訪れる観光客向けに，AIとのチャットと地図を組み合わせた観光ガイドのWebアプリです．行き先までの道のりと空いている時間を伝えると，途中で寄れる場所をAIが選んで地図に出します．桜島の降灰が届きそうな範囲も，風向きから地図に表示できます．2026年6月の学内ハッカソンで作り，私はAIによるおすすめの部分と，各メンバーの機能を1つのアプリにまとめる部分を担当しました．</p>
+          <p class="tech">Next.js・TypeScript・Claude API・Leaflet</p>
+          <p class="links"><a href="https://kagoshima-ai-guide.vercel.app/">公開中のアプリ</a> ／ <a href="https://github.com/yuichiro-yokote/kagoshima-ai-guide">GitHub</a></p>
+          <figure class="demo">
+            <a href="https://kagoshima-ai-guide.vercel.app/">
+              <picture>
+                <source srcset="img/kagoshima-ai-guide-still.webp" media="(prefers-reduced-motion: reduce)">
+                <img src="img/kagoshima-ai-guide-demo.webp" width="960" height="640" loading="lazy" alt="かごしまAIガイドを使っている様子．チャットで桜島への行き方を聞くと，AIが答えを書き，地図におすすめの場所を示す．最後に桜島の降灰が届きそうな範囲を表示する">
+              </picture>
+            </a>
+            <figcaption>公開中のアプリで，チャットに「桜島に行きたいんだけど，どうやって行くの？」と聞き，最後に降灰シミュレーションをオンにした様子（実際の画面を録画，約30秒）</figcaption>
+          </figure>
+        </li>
+        <li>
+          <h3><a href="https://github.com/yuichiro-yokote/zemilog">ゼミログ</a> <span class="role">個人</span></h3>
+          <p>ゼミや会議の音声を録音し，PCの中で日本語に文字起こししながら，話の要点をLLMにまとめさせるWindowsアプリです．メモを取りながらだと指摘を聞き漏らすことがあったため作りました．音声を外部のサービスに送らないよう，文字起こしはPCの中で行います．</p>
+          <p class="tech">C#・WPF・Whisper・ローカルLLM</p>
+          <p class="links"><a href="https://github.com/yuichiro-yokote/zemilog">GitHub</a></p>
+        </li>
+        <li class="has-shot">
+          <a class="shot" href="https://github.com/yuichiro-yokote/weekly-task-widget"><img src="img/weekly-task-widget.webp" width="640" height="486" loading="lazy" alt="Weekly Task Widgetの画面．架空のタスクを日ごとに並べ，右にカレンダー"></a>
+          <h3><a href="https://github.com/yuichiro-yokote/weekly-task-widget">Weekly Task Widget</a> <span class="role">個人</span></h3>
+          <p>Markdownに書いたタスクから，今日から7日分をデスクトップに表示するWindowsアプリです．整理はAIに任せ，利用枠を使い続けないよう，自分がボタンを押したときだけ呼び出します．</p>
+          <p class="tech">C#・WPF・AIのCLI</p>
+          <p class="links"><a href="https://github.com/yuichiro-yokote/weekly-task-widget">GitHub</a></p>
+        </li>
+        <li class="has-shot">
+          <a class="shot" href="https://yuichiro-yokote.github.io/mint-run/">
+            <picture>
+              <source srcset="img/mint-run-still.webp" media="(prefers-reduced-motion: reduce)">
+              <img src="img/mint-run-play.webp" width="640" height="360" loading="lazy" alt="ミント・ランを遊んでいる様子．キャラクターが走りながらジャンプして星を集める">
+            </picture>
+          </a>
+          <h3>ローカルLLMの検証 <span class="role">検証</span></h3>
+          <p>手元で動かしたLLMが，開発にどこまで使えるかを，2つの方法で確かめた記録です．</p>
+          <p>1つ目は，指示を1回渡しただけでブラウザゲーム「ミント・ラン」を作らせました．作業時間・トークン量と，遊んで見つかった不具合を，手を加えずに残しています．</p>
+          <p>2つ目は，エディタからPythonのコードを読ませ，どこまで正しく説明できるかを確かめました．説明役には使える一方，バグの指摘と修正はそのまま信用できないことが分かりました．</p>
+          <p class="tech">ローカルLLM・コーディングエージェント・Python・VS Code（Continue）</p>
+          <p class="links"><a href="https://yuichiro-yokote.github.io/mint-run/">ミント・ランを遊ぶ</a> ／ <a href="https://github.com/yuichiro-yokote/mint-run">GitHub（ゲーム）</a> ／ <a href="https://github.com/yuichiro-yokote/local-llm-code-reading">GitHub（コードの読解）</a></p>
+        </li>
+      </ul>
     </section>
 
     <section id="skills">
       <h2>スキル</h2>
-      <ul class="chips">
-        <li>Python</li>
-        <li>PyTorch</li>
-        <li>強化学習</li>
-        <li>Isaac Sim</li>
-        <li>進化計算（CMA-ES）</li>
-        <li>JavaScript・TypeScript</li>
-      </ul>
+      <dl class="skills">
+        <dt>AI・研究</dt>
+        <dd>
+          <ul class="chips">
+            <li>Python</li>
+            <li>PyTorch</li>
+            <li>進化計算（CMA-ES）</li>
+            <li>強化学習</li>
+          </ul>
+        </dd>
+        <dt>ロボット</dt>
+        <dd>
+          <ul class="chips">
+            <li>C++</li>
+            <li>Isaac Sim</li>
+            <li>Isaac Lab</li>
+            <li>MuJoCo</li>
+            <li>ROS 2</li>
+            <li>RealSense</li>
+            <li>Meta Quest（遠隔操作）</li>
+            <li>Blender</li>
+          </ul>
+        </dd>
+        <dt>Web・アプリ</dt>
+        <dd>
+          <ul class="chips">
+            <li>TypeScript・JavaScript</li>
+            <li>Next.js</li>
+            <li>Claude API</li>
+            <li>C#・WPF</li>
+          </ul>
+        </dd>
+        <dt>開発環境</dt>
+        <dd>
+          <ul class="chips">
+            <li>Linux</li>
+            <li>Docker</li>
+            <li>Git・GitHub</li>
+            <li>AWS</li>
+          </ul>
+        </dd>
+      </dl>
     </section>
 
-    <section id="contact">
-      <h2>連絡先</h2>
-      <ul class="contact">
-        <li>メール：<a href="mailto:yuichiro.yokote@outlook.jp">yuichiro.yokote@outlook.jp</a></li>
-        <li>GitHub：<a href="https://github.com/yuichiro-yokote">yuichiro-yokote</a></li>
-      </ul>
+    <section id="history">
+      <h2>経歴</h2>
+      <ol class="timeline">
+        <li><span class="when">2022年4月</span><span class="what">鹿児島大学 工学部 先進工学科 入学</span></li>
+        <li><span class="when">2025年12月</span><span class="what">トヨタ車体研究所で，人型ロボットの研究開発のアルバイトを始める</span></li>
+        <li><span class="when">2026年3月</span><span class="what">情報処理学会 第88回全国大会 学生奨励賞</span></li>
+        <li><span class="when">2026年3月</span><span class="what">鹿児島大学 工学部 先進工学科 卒業</span></li>
+        <li><span class="when">2026年4月</span><span class="what">鹿児島大学大学院 理工学研究科 情報科学専攻 入学</span></li>
+        <li><span class="when">2026年6月</span><span class="what">人工知能学会 第40回 全国大会優秀賞</span></li>
+        <li><span class="when">2026年7月</span><span class="what">霧島国分夏まつりで，人型ロボットがおはら節を披露</span></li>
+        <li><span class="when">2026年9月</span><span class="what">GMOインターネットグループ AIロボティクス 長期インターン</span></li>
+        <li><span class="when">2026年10月</span><span class="what">富士通 セキュリティサイエンス研究所 長期インターン（11月まで）</span></li>
+        <li><span class="when">2026年10月</span><span class="what">鹿児島大学大学院 理工学研究科 研究科長賞</span></li>
+      </ol>
     </section>
+
+    <section id="hobby">
+      <h2>趣味</h2>
+      <h3>ダンス（KRUMP）</h3>
+      <figure class="photo photo-side">
+        <img src="img/krump-fukuoka.webp" width="960" height="720" loading="lazy" alt="福岡のKRUMPコミュニティのイベントで，参加者みんなで撮った集合写真">
+        <figcaption>福岡のコミュニティのイベントにて</figcaption>
+      </figure>
+      <p>KRUMPは，感情を力強い動きで表現するダンスです．大学のダンスサークルで先輩が踊る姿に憧れて始めました．普段あまり感情を表に出さない私も，踊りでは日ごろのフラストレーションを発散できます．特に好きなのは，輪になって1人ずつ即興で踊るセッションです．</p>
+      <p>今は，福岡のコミュニティが年4回ほど開くイベントなどに参加しています．そこでは，学生から50代の方まで一緒に踊ります．KRUMPは，サークルをやめた今も，県外や社会人の方とつながるきっかけになっています．</p>
+      <h3>DJ</h3>
+      <figure class="photo photo-side">
+        <img src="img/dj.webp" width="567" height="423" loading="lazy" alt="ヘッドホンを首にかけ，DJをしている様子">
+      </figure>
+      <p>90年代のR&amp;Bが好きで，R&amp;BとSoulを中心にかけています．回すのはダンスのイベントが多く，ダンサーが踊りやすいように選曲やミックスをするところが，一般的なDJとの違いです．曲の背景にある音楽のカルチャーも考えながら，曲を選んでいます．YouTubeでは，90年代から2000年代の日本語R&amp;B（MISIA，宇多田ヒカル，m-floなど）をつないだミックスを公開しています．</p>
+      <p class="links"><a href="https://www.youtube.com/watch?v=QgzVOJ1I9w4">YouTubeで公開しているミックス（90年代〜2000年代の日本語R&amp;B）</a></p>
+    </section>
+
   </main>
 
   <footer class="wrap">
-    <p>最終更新：2026年10月</p>
+    <p>最終更新：2026年12月</p>
   </footer>
 </body>
 </html>

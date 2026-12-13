@@ -66,6 +66,14 @@ a:hover { text-decoration-thickness: 2px; }
   font-size: 1.15rem;
   font-weight: 600;
 }
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 14px 0 0;
+  font-size: 0.9rem;
+}
+.hero-links a { color: var(--accent); }
 .hero-head {
   display: flex;
   align-items: center;
@@ -75,7 +83,7 @@ a:hover { text-decoration-thickness: 2px; }
 /* マスコット：64ドットのドット絵。整数倍（PC 2倍・スマホ 1倍）で表示してドットをくっきり保つ */
 .mascot {
   flex-shrink: 0;
-  width: 128px;
+  width: 192px;
   height: 152px;
   image-rendering: pixelated;
 }
@@ -140,6 +148,7 @@ main p { margin: 0 0 12px; }
   border-radius: 999px;
   margin-left: 6px;
   vertical-align: 2px;
+  white-space: nowrap;
 }
 .period { color: var(--muted); font-size: 0.9rem; margin: 2px 0 8px; }
 .job ul { margin: 0; padding-left: 1.2em; }
@@ -168,9 +177,125 @@ main p { margin: 0 0 12px; }
   font-size: 0.9rem;
 }
 
-/* 連絡先 */
-.contact { list-style: none; margin: 0; padding: 0; }
-.contact li { word-break: break-all; }
+.skills { margin: 0; }
+.skills dt { font-weight: 600; font-size: 0.95rem; margin: 14px 0 6px; }
+.skills dt:first-child { margin-top: 0; }
+.skills dd { margin: 0; }
+
+/* 研究 */
+main h3 { font-size: 1.05rem; margin: 22px 0 6px; line-height: 1.5; }
+.lead { font-weight: 600; font-size: 1.05rem; }
+.flow {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin: 20px 0 8px;
+}
+.flow-step {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+.flow-step p { margin: 0; }
+.flow-main { border-color: var(--accent); background: var(--accent-soft); }
+.flow-label { font-weight: 700; color: var(--accent); margin-bottom: 4px !important; }
+.flow-arrow {
+  flex: 0 0 14px;
+  align-self: center;
+  width: 0;
+  height: 0;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  border-left: 12px solid var(--muted);
+}
+.flowfig { margin: 20px 0 8px; }
+.flowfig .flow { margin: 0; gap: 6px; }
+.flowfig .flow-step { padding: 8px; font-size: 0.8rem; line-height: 1.5; text-align: center; }
+.flowfig .flow-step img { display: block; width: 100%; max-width: 132px; height: auto; aspect-ratio: 1; object-fit: contain; margin: 0 auto 6px; }
+.flowfig .flow-arrow { flex-basis: 10px; border-left-width: 10px; }
+.flowfig picture { display: block; }
+.flow-loop { height: 16px; margin: 0 9%; border: 2px dashed var(--muted); border-top: 0; border-radius: 0 0 10px 10px; position: relative; }
+.flow-loop::before { content: ""; position: absolute; left: -7px; top: -6px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 9px solid var(--muted); }
+.flow-loop-label { margin: 4px 0 0; text-align: center; font-size: 0.82rem; color: var(--muted); }
+.flowfig figcaption { margin-top: 6px; font-size: 0.8rem; color: var(--muted); }
+
+.table-wrap { overflow-x: auto; margin: 12px 0 16px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; background: var(--surface); }
+caption { text-align: left; font-size: 0.82rem; color: var(--muted); padding-bottom: 6px; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: right; line-height: 1.4; }
+thead th { text-align: center; font-weight: 600; white-space: nowrap; }
+tbody th { text-align: left; font-weight: 600; white-space: nowrap; }
+.th-sub { font-weight: 400; font-size: 0.8rem; color: var(--muted); }
+
+/* 動画（経験の中） */
+.video-block { margin-top: 24px; }
+
+/* 作ったもの */
+.works { list-style: none; margin: 0; padding: 0; }
+.works li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.works h3 { margin: 0 0 6px; }
+.works h3 a { color: var(--text); text-decoration: none; }
+.works h3 a:hover { color: var(--accent); }
+.works p { margin: 0 0 6px; }
+.tech { font-size: 0.85rem; color: var(--muted); }
+.works li.has-shot { display: flow-root; }
+.demo { margin: 14px 0 0; }
+.demo img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+.demo figcaption { margin-top: 6px; font-size: 0.85rem; color: var(--muted); }
+/* 趣味の写真 */
+#hobby { display: flow-root; }
+.photo { margin: 12px 0 20px; max-width: 520px; }
+.photo img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+.photo figcaption { margin-top: 6px; font-size: 0.85rem; color: var(--muted); }
+.photo-side { float: right; width: 280px; margin: 2px 0 8px 18px; }
+#hobby h3 { clear: both; }
+.shot {
+  float: right;
+  width: 250px;
+  margin: 2px 0 8px 18px;
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+/* 研究：結果の1行 */
+.result-line {
+  background: var(--accent-soft);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+}
+.result-line a { margin-left: 6px; font-size: 0.85rem; white-space: nowrap; }
+
+/* 経歴 */
+.timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+.timeline li { display: flex; gap: 14px; padding: 4px 0 4px 16px; position: relative; }
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 14px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.when { flex: 0 0 6.5em; color: var(--muted); font-size: 0.9rem; }
+
 
 footer {
   margin-top: 56px;
@@ -181,11 +306,31 @@ footer {
   font-size: 0.8rem;
 }
 
+@media (max-width: 640px) {
+  .shot { float: none; width: auto; margin: 0 0 12px; }
+  .photo-side { float: none; width: auto; margin: 12px 0 20px; }
+}
+
 @media (max-width: 480px) {
   .hero { padding-top: 44px; }
   .hero h1 { font-size: 1.8rem; }
   /* スマホでは本文の幅を削らないよう、名前の右上に重ねて置く */
   .hero-head { display: block; position: relative; }
-  .mascot { position: absolute; top: 0; right: 0; width: 64px; height: 76px; }
+  .mascot { position: absolute; top: 0; right: 0; width: 96px; height: 76px; }
   .wrap { padding: 0 16px; }
+  .flow { flex-direction: column; }
+  .flowfig .flow-step img { max-width: 180px; }
+  .flow-loop { display: none; }
+  .flow-loop-label { margin-top: 8px; }
+  .flow-arrow {
+    align-self: center;
+    flex-basis: auto;
+    border-left: 9px solid transparent;
+    border-right: 9px solid transparent;
+    border-top: 12px solid var(--muted);
+    border-bottom: 0;
+  }
+  .timeline li { flex-direction: column; gap: 0; }
+  .when { flex-basis: auto; }
 }
+.video-block + .job, .job + .job { margin-top: 28px; }
