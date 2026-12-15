@@ -18,10 +18,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#faf7f0">
   <link rel="stylesheet" href="style.css">
   <script src="hero-dots.js" defer></script>
   <script src="site.js" defer></script>
+  <script src="fig-dots.js" defer></script>
+  <script src="method-fig.js" defer></script>
 </head>
 <body>
   <canvas id="field" aria-hidden="true"></canvas>
@@ -82,48 +84,31 @@
       </div>
 
       <figure class="flowfig">
-        <div class="flow" role="img" aria-label="Overview of the method">
-          <div class="flow-step">
-            <img src="img/fig-attacker.webp" width="288" height="288" alt="A hooded attacker at a laptop">
+        <div class="stage">
+          <canvas role="img" aria-label="Animated overview of the method. A ninja (the attacker) sends an eagle image with noise many times, changing it little by little. On the way, one defensive noise is placed at a different position each time. The answer of the image recognition AI changes slightly every time and goes back to the attacker"></canvas>
+          <div class="step">
+            <div class="pic"></div>
             <p class="flow-label">Attacker</p>
             <p>Changes the image little by little and sends it many times</p>
           </div>
-          <div class="flow-arrow" aria-hidden="true"></div>
-          <div class="flow-step">
-            <picture>
-              <source srcset="img/fig-attack-still.webp" media="(prefers-reduced-motion: reduce)">
-              <img src="img/fig-attack.webp" width="288" height="288" alt="An eagle photo with a faint grid of attack noise that changes each time">
-            </picture>
+          <div class="step">
+            <div class="pic"></div>
             <p class="flow-label">Attack images</p>
             <p>Updated little by little</p>
           </div>
-          <div class="flow-arrow" aria-hidden="true"></div>
-          <div class="flow-step flow-main">
-            <img src="img/fig-method.webp" width="288" height="288" alt="One defensive noise patch with arrows pointing in four directions">
+          <div class="step">
+            <div class="pic"></div>
             <p class="flow-label">Our method</p>
             <p>Puts one defensive noise at a different position each time</p>
           </div>
-          <div class="flow-arrow" aria-hidden="true"></div>
-          <div class="flow-step">
-            <picture>
-              <source srcset="img/fig-defended-still.webp" media="(prefers-reduced-motion: reduce)">
-              <img src="img/fig-defended.webp" width="288" height="288" alt="The attack image with the defensive noise on it, at a different position each time">
-            </picture>
-            <p class="flow-label">Images with noise</p>
-          </div>
-          <div class="flow-arrow" aria-hidden="true"></div>
-          <div class="flow-step">
-            <picture>
-              <source srcset="img/fig-model-still.webp" media="(prefers-reduced-motion: reduce)">
-              <img src="img/fig-model.webp" width="288" height="288" alt="Circles and lines representing a neural network">
-            </picture>
+          <div class="step">
+            <div class="pic"></div>
             <p class="flow-label">Image recognition AI</p>
             <p>Its answer changes slightly each time, giving few hints</p>
           </div>
         </div>
-        <div class="flow-loop" aria-hidden="true"></div>
-        <p class="flow-loop-label">↺ Using the AI's answer as a hint, the attacker changes the image and sends it again, thousands of times</p>
-        <figcaption>The noise is drawn for illustration and differs from the actual noise.</figcaption>
+        <p class="flow-loop-label">Using the AI's answer as a hint, the attacker changes the image and sends it again, thousands of times</p>
+        <figcaption>The noise and the answer bars are drawn for illustration and differ from the actual ones.</figcaption>
       </figure>
 
       <div class="row" id="result">
