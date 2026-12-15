@@ -18,40 +18,46 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+  <meta name="theme-color" content="#000000">
   <link rel="stylesheet" href="style.css">
+  <script src="hero-dots.js" defer></script>
+  <script src="site.js" defer></script>
 </head>
 <body>
-  <header class="hero">
-    <div class="wrap">
-      <div class="hero-head">
-        <div class="hero-text">
-          <h1>横手 優一郎</h1>
-          <p class="kana">よこて ゆういちろう</p>
-          <p class="affil">
-            鹿児島大学大学院 理工学研究科 情報科学専攻 修士1年（2028年3月修了見込み）<br>
-            <a href="https://mediaeng.ibe.kagoshima-u.ac.jp/">メディア情報工学研究室</a>
-          </p>
-          <p class="tagline">AIの安全性と，人型ロボットの開発に取り組んでいます．</p>
-          <p class="hero-links">
-            <a href="https://github.com/yuichiro-yokote">GitHub</a>
-            <a href="https://www.jstage.jst.go.jp/article/pjsai/JSAI2026/0/JSAI2026_1M5GS11x04/_article/-char/ja/">研究の詳細（JSAIの予稿）</a>
-            <a href="en.html" lang="en" hreflang="en">English</a>
-          </p>
-        </div>
-        <img class="mascot" src="mascot.svg" alt="" width="192" height="152">
-      </div>
-      <nav class="toc" aria-label="ページ内リンク">
-        <a href="#about">自己紹介</a>
-        <a href="#research">研究</a>
-        <a href="#publications">発表・受賞</a>
-        <a href="#experience">経験</a>
-        <a href="#works">開発したアプリ</a>
-        <a href="#skills">スキル</a>
-        <a href="#history">経歴</a>
-        <a href="#hobby">趣味</a>
-      </nav>
+  <canvas id="field" aria-hidden="true"></canvas>
+
+  <div class="bar">
+    <a class="bar-name" href="#top">横手 優一郎</a>
+    <p class="bar-lang"><span aria-current="true">JP</span><a href="en.html" lang="en" hreflang="en">EN</a></p>
+  </div>
+
+  <header class="hero" id="top">
+    <canvas id="hero-dots" role="img" aria-label="ドットで描いたアニメ．ロボットが犬と立っていると，忍者がノイズの看板を見せて目を回させる．そこへ赤い鎧の武士が現れて看板を切り，忍者を追い払う"></canvas>
+    <div class="wrap hero-text">
+      <h1>横手 優一郎</h1>
+      <p class="kana">よこて ゆういちろう</p>
+      <p class="tagline">AIの安全性と，<span class="nb">人型ロボットの開発に</span><span class="nb">取り組んでいます．</span></p>
+      <p class="affil">
+        鹿児島大学大学院 理工学研究科 情報科学専攻 <span class="nb">修士1年（2028年3月修了見込み）</span><br>
+        <a href="https://mediaeng.ibe.kagoshima-u.ac.jp/">メディア情報工学研究室</a>
+      </p>
+      <p class="hero-links">
+        <a href="https://github.com/yuichiro-yokote">GitHub</a>
+        <a href="https://www.jstage.jst.go.jp/article/pjsai/JSAI2026/0/JSAI2026_1M5GS11x04/_article/-char/ja/">研究の詳細（JSAIの予稿）</a>
+      </p>
     </div>
   </header>
+
+  <nav class="toc" aria-label="ページ内リンク">
+    <a href="#about"><span>自己紹介</span></a>
+    <a href="#research"><span>研究</span></a>
+    <a href="#publications"><span>発表・受賞</span></a>
+    <a href="#experience"><span>経験</span></a>
+    <a href="#works"><span>開発したアプリ</span></a>
+    <a href="#skills"><span>スキル</span></a>
+    <a href="#history"><span>経歴</span></a>
+    <a href="#hobby"><span>趣味</span></a>
+  </nav>
 
   <main class="wrap">
     <section id="about">
@@ -66,11 +72,15 @@
       <p class="lead">AIの仕組みが公開されていない条件で，画像認識AIを攻撃から守る</p>
       <p class="result-line">1枚の防御用ノイズを，画像が送られるたびに違う位置へ重ねて守る方法を考えました．AIの構造や内部の数値を知らなくてよく，AIを学習し直す必要もないため，すでに運用しているAIにも後から加えられます．代表的な攻撃を受けたときの正解率は，0.09% から 52.74% に上がりました．<a href="#result">結果の表</a></p>
 
+      <div class="row">
       <h3>何が問題か</h3>
-      <p>画像認識AIは，人の目には分からないほど小さなノイズを画像に加えるだけで，誤った答えを返すことがあります．顔認証や車載カメラなど，身近なAIにとっても脅威です．実際のサービスでは，AIの構造や，学習で決まった内部の数値（重み）は公開されていないことが多いものの，攻撃者は画像を少しずつ変えて何度も送り，返ってくる答えを手がかりに，ノイズを組み立てることができます．一方，既存の防御の多くは，AIの構造や重みを知っていることか，AIを学習し直すことを前提としており，すでに運用しているAIには使いにくいという課題があります．そこで本研究では，AIを学習し直さず，入力側の処理だけで攻撃を妨げる防御を目指しています．</p>
+      <div><p>画像認識AIは，人の目には分からないほど小さなノイズを画像に加えるだけで，誤った答えを返すことがあります．顔認証や車載カメラなど，身近なAIにとっても脅威です．実際のサービスでは，AIの構造や，学習で決まった内部の数値（重み）は公開されていないことが多いものの，攻撃者は画像を少しずつ変えて何度も送り，返ってくる答えを手がかりに，ノイズを組み立てることができます．一方，既存の防御の多くは，AIの構造や重みを知っていることか，AIを学習し直すことを前提としており，すでに運用しているAIには使いにくいという課題があります．そこで本研究では，AIを学習し直さず，入力側の処理だけで攻撃を妨げる防御を目指しています．</p></div>
+      </div>
 
+      <div class="row">
       <h3>どう守るか</h3>
-      <p>どの画像にも共通して使う防御用のノイズを1枚，あらかじめ進化計算（生物の進化をまねた最適化の方法）で作っておきます．AIを使うときは，画像が送られるたびに，このノイズを画像の異なる位置に重ねてからAIに渡します．同じ画像を送っても答えが毎回わずかに変わるため，攻撃者は「攻撃用のノイズをどう変えれば誤った答えに近づくか」という手がかりを得にくくなります．入力にノイズを重ねるだけなので，守る対象のAIを作り直す必要はありません．</p>
+      <div><p>どの画像にも共通して使う防御用のノイズを1枚，あらかじめ進化計算（生物の進化をまねた最適化の方法）で作っておきます．AIを使うときは，画像が送られるたびに，このノイズを画像の異なる位置に重ねてからAIに渡します．同じ画像を送っても答えが毎回わずかに変わるため，攻撃者は「攻撃用のノイズをどう変えれば誤った答えに近づくか」という手がかりを得にくくなります．入力にノイズを重ねるだけなので，守る対象のAIを作り直す必要はありません．</p></div>
+      </div>
 
       <figure class="flowfig">
         <div class="flow" role="img" aria-label="本手法の流れ">
@@ -117,7 +127,9 @@
         <figcaption>ノイズは説明のために描いたもので，実際のノイズとは異なります．</figcaption>
       </figure>
 
-      <h3 id="result">結果</h3>
+      <div class="row" id="result">
+      <h3>結果</h3>
+      <div>
       <p>画像分類の標準的なデータセットであるCIFAR-10と，公開されている学習済みのモデルで評価しました．代表的な攻撃であるSquare Attackで2,500回送ると，防御がない場合，正しく答えられる画像の割合（正解率）は0.09%まで下がります．本手法を使うと，攻撃がないときの正解率を93.89%に保ちつつ，攻撃を受けた後も52.74%を保てました．</p>
       <div class="table-wrap">
         <table>
@@ -135,6 +147,8 @@
       <p class="links">詳しくは：
         <a href="https://www.jstage.jst.go.jp/article/pjsai/JSAI2026/0/JSAI2026_1M5GS11x04/_article/-char/ja/">予稿（J-STAGE）</a>
       </p>
+      </div>
+      </div>
     </section>
 
     <section id="publications">
@@ -174,8 +188,10 @@
     <section id="experience">
       <h2>経験</h2>
       <article class="job">
+          <div>
         <h3>トヨタ車体研究所 人型ロボットの研究開発 <span class="role">アルバイト</span></h3>
         <p class="period">2025年12月〜現在</p>
+          </div>
         <ul>
           <li>鹿児島の民謡「おはら節」を踊る人型ロボットの開発に携わりました．職員の踊りの動きをデータにして，ロボットの踊りを作っています．このロボットは，第62回霧島国分夏まつり（2026年7月18日）の総踊りで，おはら節を披露しました（<a href="#video">動画</a>）．</li>
           <li>
@@ -203,16 +219,20 @@
       </div>
 
       <article class="job">
+          <div>
         <h3>GMOインターネットグループ AIロボティクスインターンシップ <span class="role">長期インターン</span></h3>
         <p class="period">2026年9月（1か月）</p>
+          </div>
         <ul>
           <li>グループ研究開発本部で，人型ロボットのバランス制御を伴う動作の学習に取り組みました．</li>
         </ul>
       </article>
 
       <article class="job">
+          <div>
         <h3>富士通 セキュリティサイエンス研究所 <span class="role">長期インターン</span></h3>
         <p class="period">2026年10月〜11月</p>
+          </div>
         <ul>
           <li>「AIエージェントおよびフィジカルAI向けセキュリティの研究開発」をテーマに，フィジカルAI（ロボットなど，現実の世界で動くAI）のリスクの検証に取り組みました．</li>
         </ul>
@@ -223,10 +243,12 @@
       <h2>開発したアプリ</h2>
       <ul class="works">
         <li>
+          <div class="work-text">
           <h3><a href="https://github.com/yuichiro-yokote/kagoshima-ai-guide">かごしまAIガイド</a> <span class="role">チーム（4人）</span></h3>
           <p>鹿児島を訪れる観光客向けに，AIとのチャットと地図を組み合わせた観光ガイドのWebアプリです．行き先までの道のりと空いている時間を伝えると，途中で寄れる場所をAIが選んで地図に出します．桜島の降灰が届きそうな範囲も，風向きから地図に表示できます．2026年6月の学内ハッカソンで作り，私はAIによるおすすめの部分と，各メンバーの機能を1つのアプリにまとめる部分を担当しました．</p>
           <p class="tech">Next.js・TypeScript・Claude API・Leaflet</p>
           <p class="links"><a href="https://kagoshima-ai-guide.vercel.app/">公開中のアプリ</a> ／ <a href="https://github.com/yuichiro-yokote/kagoshima-ai-guide">GitHub</a></p>
+          </div>
           <figure class="demo">
             <a href="https://kagoshima-ai-guide.vercel.app/">
               <picture>
@@ -238,31 +260,37 @@
           </figure>
         </li>
         <li>
+          <div class="work-text">
           <h3><a href="https://github.com/yuichiro-yokote/zemilog">ゼミログ</a> <span class="role">個人</span></h3>
           <p>ゼミや会議の音声を録音し，PCの中で日本語に文字起こししながら，話の要点をLLMにまとめさせるWindowsアプリです．メモを取りながらだと指摘を聞き漏らすことがあったため作りました．音声を外部のサービスに送らないよう，文字起こしはPCの中で行います．</p>
           <p class="tech">C#・WPF・Whisper・ローカルLLM</p>
           <p class="links"><a href="https://github.com/yuichiro-yokote/zemilog">GitHub</a></p>
+          </div>
         </li>
-        <li class="has-shot">
-          <a class="shot" href="https://github.com/yuichiro-yokote/weekly-task-widget"><img src="img/weekly-task-widget.webp" width="640" height="486" loading="lazy" alt="Weekly Task Widgetの画面．架空のタスクを日ごとに並べ，右にカレンダー"></a>
+        <li>
+          <div class="work-text">
           <h3><a href="https://github.com/yuichiro-yokote/weekly-task-widget">Weekly Task Widget</a> <span class="role">個人</span></h3>
           <p>Markdownに書いたタスクから，今日から7日分をデスクトップに表示するWindowsアプリです．整理はAIに任せ，利用枠を使い続けないよう，自分がボタンを押したときだけ呼び出します．</p>
           <p class="tech">C#・WPF・AIのCLI</p>
           <p class="links"><a href="https://github.com/yuichiro-yokote/weekly-task-widget">GitHub</a></p>
+          </div>
+          <a class="shot" href="https://github.com/yuichiro-yokote/weekly-task-widget"><img src="img/weekly-task-widget.webp" width="640" height="486" loading="lazy" alt="Weekly Task Widgetの画面．架空のタスクを日ごとに並べ，右にカレンダー"></a>
         </li>
-        <li class="has-shot">
-          <a class="shot" href="https://yuichiro-yokote.github.io/mint-run/">
-            <picture>
-              <source srcset="img/mint-run-still.webp" media="(prefers-reduced-motion: reduce)">
-              <img src="img/mint-run-play.webp" width="640" height="360" loading="lazy" alt="ミント・ランを遊んでいる様子．キャラクターが走りながらジャンプして星を集める">
-            </picture>
-          </a>
+        <li>
+          <div class="work-text">
           <h3>ローカルLLMの検証 <span class="role">検証</span></h3>
           <p>手元で動かしたLLMが，開発にどこまで使えるかを，2つの方法で確かめた記録です．</p>
           <p>1つ目は，指示を1回渡しただけでブラウザゲーム「ミント・ラン」を作らせました．作業時間・トークン量と，遊んで見つかった不具合を，手を加えずに残しています．</p>
           <p>2つ目は，エディタからPythonのコードを読ませ，どこまで正しく説明できるかを確かめました．説明役には使える一方，バグの指摘と修正はそのまま信用できないことが分かりました．</p>
           <p class="tech">ローカルLLM・コーディングエージェント・Python・VS Code（Continue）</p>
           <p class="links"><a href="https://yuichiro-yokote.github.io/mint-run/">ミント・ランを遊ぶ</a> ／ <a href="https://github.com/yuichiro-yokote/mint-run">GitHub（ゲーム）</a> ／ <a href="https://github.com/yuichiro-yokote/local-llm-code-reading">GitHub（コードの読解）</a></p>
+          </div>
+          <a class="shot" href="https://yuichiro-yokote.github.io/mint-run/">
+            <picture>
+              <source srcset="img/mint-run-still.webp" media="(prefers-reduced-motion: reduce)">
+              <img src="img/mint-run-play.webp" width="640" height="360" loading="lazy" alt="ミント・ランを遊んでいる様子．キャラクターが走りながらジャンプして星を集める">
+            </picture>
+          </a>
         </li>
       </ul>
     </section>
@@ -331,19 +359,27 @@
 
     <section id="hobby">
       <h2>趣味</h2>
+      <div class="hobby">
+        <div>
       <h3>ダンス（KRUMP）</h3>
-      <figure class="photo photo-side">
+      <p>KRUMPは，感情を力強い動きで表現するダンスです．大学のダンスサークルで先輩が踊る姿に憧れて始めました．普段あまり感情を表に出さない私も，踊りでは日ごろのフラストレーションを発散できます．特に好きなのは，輪になって1人ずつ即興で踊るセッションです．</p>
+      <p>今は，福岡のコミュニティが年4回ほど開くイベントなどに参加しています．そこでは，学生から50代の方まで一緒に踊ります．KRUMPは，サークルをやめた今も，県外や社会人の方とつながるきっかけになっています．</p>
+        </div>
+      <figure class="photo">
         <img src="img/krump-fukuoka.webp" width="960" height="720" loading="lazy" alt="福岡のKRUMPコミュニティのイベントで，参加者みんなで撮った集合写真">
         <figcaption>福岡のコミュニティのイベントにて</figcaption>
       </figure>
-      <p>KRUMPは，感情を力強い動きで表現するダンスです．大学のダンスサークルで先輩が踊る姿に憧れて始めました．普段あまり感情を表に出さない私も，踊りでは日ごろのフラストレーションを発散できます．特に好きなのは，輪になって1人ずつ即興で踊るセッションです．</p>
-      <p>今は，福岡のコミュニティが年4回ほど開くイベントなどに参加しています．そこでは，学生から50代の方まで一緒に踊ります．KRUMPは，サークルをやめた今も，県外や社会人の方とつながるきっかけになっています．</p>
+      </div>
+      <div class="hobby">
+        <div>
       <h3>DJ</h3>
-      <figure class="photo photo-side">
-        <img src="img/dj.webp" width="567" height="423" loading="lazy" alt="ヘッドホンを首にかけ，DJをしている様子">
-      </figure>
       <p>90年代のR&amp;Bが好きで，R&amp;BとSoulを中心にかけています．回すのはダンスのイベントが多く，ダンサーが踊りやすいように選曲やミックスをするところが，一般的なDJとの違いです．曲の背景にある音楽のカルチャーも考えながら，曲を選んでいます．YouTubeでは，90年代から2000年代の日本語R&amp;B（MISIA，宇多田ヒカル，m-floなど）をつないだミックスを公開しています．</p>
       <p class="links"><a href="https://www.youtube.com/watch?v=QgzVOJ1I9w4">YouTubeで公開しているミックス（90年代〜2000年代の日本語R&amp;B）</a></p>
+        </div>
+      <figure class="photo">
+        <img src="img/dj.webp" width="567" height="423" loading="lazy" alt="ヘッドホンを首にかけ，DJをしている様子">
+      </figure>
+      </div>
     </section>
 
   </main>
