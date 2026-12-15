@@ -18,40 +18,45 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+  <meta name="theme-color" content="#000000">
   <link rel="stylesheet" href="style.css">
+  <script src="hero-dots.js" defer></script>
+  <script src="site.js" defer></script>
 </head>
 <body>
-  <header class="hero">
-    <div class="wrap">
-      <div class="hero-head">
-        <div class="hero-text">
-          <h1>Yuichiro Yokote</h1>
-          <p class="affil">
-            Master's student (1st year, expected to graduate in March 2028)<br>
-            Department of Information Science, Graduate School of Science and Engineering, Kagoshima University<br>
-            <a href="https://mediaeng.ibe.kagoshima-u.ac.jp/">Media Information Engineering Laboratory</a>
-          </p>
-          <p class="tagline">Working on AI security and humanoid robot development.</p>
-          <p class="hero-links">
-            <a href="https://github.com/yuichiro-yokote">GitHub</a>
-            <a href="https://www.jstage.jst.go.jp/article/pjsai/JSAI2026/0/JSAI2026_1M5GS11x04/_article/-char/en">Research details (JSAI 2026 paper)</a>
-            <a href="./" lang="ja" hreflang="ja">日本語</a>
-          </p>
-        </div>
-        <img class="mascot" src="mascot.svg" alt="" width="192" height="152">
-      </div>
-      <nav class="toc" aria-label="On this page">
-        <a href="#about">About</a>
-        <a href="#research">Research</a>
-        <a href="#publications">Publications and Awards</a>
-        <a href="#experience">Experience</a>
-        <a href="#works">Apps</a>
-        <a href="#skills">Skills</a>
-        <a href="#history">Timeline</a>
-        <a href="#hobby">Hobbies</a>
-      </nav>
+  <canvas id="field" aria-hidden="true"></canvas>
+
+  <div class="bar">
+    <a class="bar-name" href="#top">Yuichiro Yokote</a>
+    <p class="bar-lang"><a href="./" lang="ja" hreflang="ja">JP</a><span aria-current="true">EN</span></p>
+  </div>
+  <header class="hero" id="top">
+    <canvas id="hero-dots" role="img" aria-label="An animation drawn with dots. A robot stands with a dog when a ninja holds up a sign with a noise pattern and makes the robot dizzy. A samurai in red armor appears, cuts the sign, and drives the ninja away"></canvas>
+    <div class="wrap hero-text">
+      <h1>Yuichiro Yokote</h1>
+      <p class="tagline">Working on AI security and humanoid robot development.</p>
+      <p class="affil">
+        Master's student (1st year, expected to graduate in March 2028)<br>
+        Department of Information Science, Graduate School of Science and Engineering, Kagoshima University<br>
+        <a href="https://mediaeng.ibe.kagoshima-u.ac.jp/">Media Information Engineering Laboratory</a>
+      </p>
+      <p class="hero-links">
+        <a href="https://github.com/yuichiro-yokote">GitHub</a>
+        <a href="https://www.jstage.jst.go.jp/article/pjsai/JSAI2026/0/JSAI2026_1M5GS11x04/_article/-char/en">Research details (JSAI 2026 paper)</a>
+      </p>
     </div>
   </header>
+
+  <nav class="toc" aria-label="On this page">
+    <a href="#about"><span>About</span></a>
+    <a href="#research"><span>Research</span></a>
+    <a href="#publications"><span>Publications</span></a>
+    <a href="#experience"><span>Experience</span></a>
+    <a href="#works"><span>Apps</span></a>
+    <a href="#skills"><span>Skills</span></a>
+    <a href="#history"><span>Timeline</span></a>
+    <a href="#hobby"><span>Hobbies</span></a>
+  </nav>
 
   <main class="wrap">
     <section id="about">
@@ -66,11 +71,15 @@
       <p class="lead">Defending image recognition AI against attacks when the model's design is not public</p>
       <p class="result-line">I proposed a defense that overlays a single defensive noise pattern at a different position each time an image is sent. It needs neither the model's architecture and weights nor retraining, so it can be added to a model that is already in service. Under a representative attack, accuracy rose from 0.09% to 52.74%. <a href="#result">Results table</a></p>
 
+      <div class="row">
       <h3>Problem</h3>
-      <p>Image recognition AI can give a wrong answer when tiny noise, invisible to people, is added to an image. This is a threat even to everyday AI such as face authentication and in-vehicle cameras. In real services the model's architecture and its learned weights are usually not public, but an attacker can still send slightly modified images many times and build the noise step by step, using the answers as clues. Many existing defenses assume knowledge of the model's architecture and weights, or retraining of the model, which makes them hard to apply to models already in operation. My research therefore aims at a defense that blocks attacks by processing the input alone, without retraining the model.</p>
+      <div><p>Image recognition AI can give a wrong answer when tiny noise, invisible to people, is added to an image. This is a threat even to everyday AI such as face authentication and in-vehicle cameras. In real services the model's architecture and its learned weights are usually not public, but an attacker can still send slightly modified images many times and build the noise step by step, using the answers as clues. Many existing defenses assume knowledge of the model's architecture and weights, or retraining of the model, which makes them hard to apply to models already in operation. My research therefore aims at a defense that blocks attacks by processing the input alone, without retraining the model.</p></div>
+      </div>
 
+      <div class="row">
       <h3>Approach</h3>
-      <p>I prepare one defensive noise pattern, shared by all images, in advance using evolutionary computation (an optimization method inspired by biological evolution). Each time an image is sent, the pattern is placed at a different position on the image before it is passed to the model. Because the answer changes slightly every time, even for the same image, the attacker gets fewer clues about how to change the attack noise to push the answer toward a wrong one. The defense only adds noise to the input, so the protected model does not need to be rebuilt.</p>
+      <div><p>I prepare one defensive noise pattern, shared by all images, in advance using evolutionary computation (an optimization method inspired by biological evolution). Each time an image is sent, the pattern is placed at a different position on the image before it is passed to the model. Because the answer changes slightly every time, even for the same image, the attacker gets fewer clues about how to change the attack noise to push the answer toward a wrong one. The defense only adds noise to the input, so the protected model does not need to be rebuilt.</p></div>
+      </div>
 
       <figure class="flowfig">
         <div class="flow" role="img" aria-label="Overview of the method">
@@ -117,7 +126,9 @@
         <figcaption>The noise is drawn for illustration and differs from the actual noise.</figcaption>
       </figure>
 
-      <h3 id="result">Results</h3>
+      <div class="row" id="result">
+      <h3>Results</h3>
+      <div>
       <p>I evaluated the method on CIFAR-10, a standard image classification dataset, with a publicly available pretrained model. Under Square Attack with 2,500 queries, accuracy without defense drops to 0.09%. With this method, accuracy stayed at 52.74% after the attack, while clean accuracy was kept at 93.89%.</p>
       <div class="table-wrap">
         <table>
@@ -135,6 +146,8 @@
       <p class="links">More details:
         <a href="https://www.jstage.jst.go.jp/article/pjsai/JSAI2026/0/JSAI2026_1M5GS11x04/_article/-char/en">Paper (J-STAGE)</a>
       </p>
+      </div>
+      </div>
     </section>
 
     <section id="publications">
@@ -173,8 +186,10 @@
     <section id="experience">
       <h2>Experience</h2>
       <article class="job">
+          <div>
         <h3>Toyota Auto Body R&amp;D, humanoid robot research and development <span class="role">Part-time</span></h3>
         <p class="period">December 2025 to present</p>
+          </div>
         <ul>
           <li>I worked on developing a humanoid robot that dances "Ohara-bushi", a Kagoshima folk dance. Its dance is made from motion data of a staff member's dancing. The robot performed Ohara-bushi in the group dance at the 62nd Kirishima Kokubu Summer Festival (July 18, 2026) (<a href="#video">video</a>).</li>
           <li>
@@ -202,16 +217,20 @@
       </div>
 
       <article class="job">
+          <div>
         <h3>GMO Internet Group, AI Robotics Internship <span class="role">Long-term internship</span></h3>
         <p class="period">September 2026 (one month)</p>
+          </div>
         <ul>
           <li>In the Group R&amp;D division, worked on learning humanoid robot motions that require advanced balance control.</li>
         </ul>
       </article>
 
       <article class="job">
+          <div>
         <h3>Fujitsu, Security Science Laboratory <span class="role">Long-term internship</span></h3>
         <p class="period">October to November 2026</p>
+          </div>
         <ul>
           <li>Under the theme "Research and development of security for AI agents and physical AI", worked on risk verification for physical AI (AI that acts in the real world, such as robots).</li>
         </ul>
@@ -222,10 +241,12 @@
       <h2>Apps I built</h2>
       <ul class="works">
         <li>
+          <div class="work-text">
           <h3><a href="https://github.com/yuichiro-yokote/kagoshima-ai-guide">Kagoshima AI Guide</a> <span class="role">Team of 4</span></h3>
           <p>A web app for tourists visiting Kagoshima that combines a chat with AI and a map. When you tell it your route and free time, the AI picks places to stop by and shows them on the map. It can also show the area where ash from Sakurajima may fall, based on the wind direction. We built it at a university hackathon in June 2026. I was responsible for the AI recommendations and for integrating each member's features into one app.</p>
           <p class="tech">Next.js, TypeScript, Claude API, Leaflet</p>
           <p class="links"><a href="https://kagoshima-ai-guide.vercel.app/">Live app (Japanese)</a> ／ <a href="https://github.com/yuichiro-yokote/kagoshima-ai-guide">GitHub</a></p>
+          </div>
           <figure class="demo">
             <a href="https://kagoshima-ai-guide.vercel.app/">
               <picture>
@@ -237,31 +258,37 @@
           </figure>
         </li>
         <li>
+          <div class="work-text">
           <h3><a href="https://github.com/yuichiro-yokote/zemilog">Zemilog</a> <span class="role">Personal</span></h3>
           <p>A Windows app that records seminar and meeting audio, transcribes it into Japanese on the PC, and has an LLM summarize the key points. I made it because I sometimes missed comments while taking notes. Transcription runs on the PC so that audio is not sent to external services.</p>
           <p class="tech">C#, WPF, Whisper, local LLM</p>
           <p class="links"><a href="https://github.com/yuichiro-yokote/zemilog">GitHub</a></p>
+          </div>
         </li>
-        <li class="has-shot">
-          <a class="shot" href="https://github.com/yuichiro-yokote/weekly-task-widget"><img src="img/weekly-task-widget.webp" width="640" height="486" loading="lazy" alt="Screen of Weekly Task Widget: sample tasks listed by day, with a calendar on the right"></a>
+        <li>
+          <div class="work-text">
           <h3><a href="https://github.com/yuichiro-yokote/weekly-task-widget">Weekly Task Widget</a> <span class="role">Personal</span></h3>
           <p>A Windows app that shows the next seven days of tasks, written in Markdown, on the desktop. AI organizes the tasks, but it is called only when I press a button, so that it does not keep using up the usage limit.</p>
           <p class="tech">C#, WPF, AI CLI</p>
           <p class="links"><a href="https://github.com/yuichiro-yokote/weekly-task-widget">GitHub</a></p>
+          </div>
+          <a class="shot" href="https://github.com/yuichiro-yokote/weekly-task-widget"><img src="img/weekly-task-widget.webp" width="640" height="486" loading="lazy" alt="Screen of Weekly Task Widget: sample tasks listed by day, with a calendar on the right"></a>
         </li>
-        <li class="has-shot">
-          <a class="shot" href="https://yuichiro-yokote.github.io/mint-run/">
-            <picture>
-              <source srcset="img/mint-run-still.webp" media="(prefers-reduced-motion: reduce)">
-              <img src="img/mint-run-play.webp" width="640" height="360" loading="lazy" alt="Playing Mint Run: the character runs and jumps to collect stars">
-            </picture>
-          </a>
+        <li>
+          <div class="work-text">
           <h3>Testing a local LLM <span class="role">Experiment</span></h3>
           <p>A record of checking, in two ways, how far a locally run LLM can help with development.</p>
           <p>First, I had it make a browser game, "Mint Run", from a single instruction. The working time, token usage, and bugs found while playing are kept as they were.</p>
           <p>Second, I had it read Python code from the editor, to see how accurately it could explain the code. It was useful for explanations, but its bug reports and fixes could not be trusted as they were.</p>
           <p class="tech">Local LLM, coding agent, Python, VS Code (Continue)</p>
           <p class="links"><a href="https://yuichiro-yokote.github.io/mint-run/">Play Mint Run</a> ／ <a href="https://github.com/yuichiro-yokote/mint-run">GitHub (game)</a> ／ <a href="https://github.com/yuichiro-yokote/local-llm-code-reading">GitHub (code reading)</a></p>
+          </div>
+          <a class="shot" href="https://yuichiro-yokote.github.io/mint-run/">
+            <picture>
+              <source srcset="img/mint-run-still.webp" media="(prefers-reduced-motion: reduce)">
+              <img src="img/mint-run-play.webp" width="640" height="360" loading="lazy" alt="Playing Mint Run: the character runs and jumps to collect stars">
+            </picture>
+          </a>
         </li>
       </ul>
     </section>
@@ -330,19 +357,27 @@
 
     <section id="hobby">
       <h2>Hobbies</h2>
+      <div class="hobby">
+        <div>
       <h3>Dance (KRUMP)</h3>
-      <figure class="photo photo-side">
+      <p>KRUMP is a dance that expresses emotion through powerful movements. I started after admiring senior members dancing in my university dance club. I don't usually show my emotions, but when I dance, I can let out my everyday frustrations. What I love most are sessions where dancers form a circle and freestyle one by one.</p>
+      <p>Now I join events such as the ones the KRUMP community in Fukuoka holds about four times a year. There, people from students to dancers in their fifties dance together. Even after leaving the club, KRUMP keeps connecting me with people from other prefectures and working adults.</p>
+        </div>
+      <figure class="photo">
         <img src="img/krump-fukuoka.webp" width="960" height="720" loading="lazy" alt="Group photo of the participants at a KRUMP community event in Fukuoka">
         <figcaption>At a community event in Fukuoka</figcaption>
       </figure>
-      <p>KRUMP is a dance that expresses emotion through powerful movements. I started after admiring senior members dancing in my university dance club. I don't usually show my emotions, but when I dance, I can let out my everyday frustrations. What I love most are sessions where dancers form a circle and freestyle one by one.</p>
-      <p>Now I join events such as the ones the KRUMP community in Fukuoka holds about four times a year. There, people from students to dancers in their fifties dance together. Even after leaving the club, KRUMP keeps connecting me with people from other prefectures and working adults.</p>
+      </div>
+      <div class="hobby">
+        <div>
       <h3>DJ</h3>
-      <figure class="photo photo-side">
-        <img src="img/dj.webp" width="567" height="423" loading="lazy" alt="DJing with headphones around my neck">
-      </figure>
       <p>I love 90s R&amp;B, and I mainly play R&amp;B and Soul. I usually play at dance events, and unlike most DJs, I choose and mix tracks so that dancers can dance easily. I also select tracks with the music culture behind them in mind. On YouTube, I have posted a mix of Japanese R&amp;B from the 90s to the 2000s (MISIA, Hikaru Utada, m-flo and more).</p>
       <p class="links"><a href="https://www.youtube.com/watch?v=QgzVOJ1I9w4">My mix on YouTube (Japanese R&amp;B from the 90s to the 2000s)</a></p>
+        </div>
+      <figure class="photo">
+        <img src="img/dj.webp" width="567" height="423" loading="lazy" alt="DJing with headphones around my neck">
+      </figure>
+      </div>
     </section>
 
   </main>
