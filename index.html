@@ -18,10 +18,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#faf7f0">
   <link rel="stylesheet" href="style.css">
   <script src="hero-dots.js" defer></script>
   <script src="site.js" defer></script>
+  <script src="fig-dots.js" defer></script>
+  <script src="method-fig.js" defer></script>
 </head>
 <body>
   <canvas id="field" aria-hidden="true"></canvas>
@@ -83,48 +85,31 @@
       </div>
 
       <figure class="flowfig">
-        <div class="flow" role="img" aria-label="本手法の流れ">
-          <div class="flow-step">
-            <img src="img/fig-attacker.webp" width="288" height="288" alt="フードをかぶり，ノートPCに向かう攻撃者">
+        <div class="stage">
+          <canvas role="img" aria-label="手法の流れの動く図．忍者（攻撃者）が，ノイズを加えたワシの画像を少しずつ変えて何度も送る．途中で1枚の防御用ノイズが，毎回違う位置に重なる．画像認識AIの答えは毎回わずかに変わり，攻撃者へ戻る"></canvas>
+          <div class="step">
+            <div class="pic"></div>
             <p class="flow-label">攻撃者</p>
             <p>画像を少しずつ変えて，何度も送る</p>
           </div>
-          <div class="flow-arrow" aria-hidden="true"></div>
-          <div class="flow-step">
-            <picture>
-              <source srcset="img/fig-attack-still.webp" media="(prefers-reduced-motion: reduce)">
-              <img src="img/fig-attack.webp" width="288" height="288" alt="ワシの写真に，淡い色の格子状の攻撃用ノイズが重なった画像．ノイズが毎回変わる">
-            </picture>
+          <div class="step">
+            <div class="pic"></div>
             <p class="flow-label">攻撃用の画像</p>
             <p>少しずつ更新される</p>
           </div>
-          <div class="flow-arrow" aria-hidden="true"></div>
-          <div class="flow-step flow-main">
-            <img src="img/fig-method.webp" width="288" height="288" alt="1枚の防御用ノイズと，上下左右に動かすことを示す矢印">
+          <div class="step">
+            <div class="pic"></div>
             <p class="flow-label">本手法</p>
             <p>1枚の防御用ノイズを，毎回違う位置へ重ねる</p>
           </div>
-          <div class="flow-arrow" aria-hidden="true"></div>
-          <div class="flow-step">
-            <picture>
-              <source srcset="img/fig-defended-still.webp" media="(prefers-reduced-motion: reduce)">
-              <img src="img/fig-defended.webp" width="288" height="288" alt="攻撃用の画像に防御用ノイズが重なっている．その位置が毎回変わる">
-            </picture>
-            <p class="flow-label">ノイズを重ねた画像</p>
-          </div>
-          <div class="flow-arrow" aria-hidden="true"></div>
-          <div class="flow-step">
-            <picture>
-              <source srcset="img/fig-model-still.webp" media="(prefers-reduced-motion: reduce)">
-              <img src="img/fig-model.webp" width="288" height="288" alt="ニューラルネットワークを表す丸と線">
-            </picture>
+          <div class="step">
+            <div class="pic"></div>
             <p class="flow-label">画像認識AI</p>
-            <p>答えが毎回わずかに変わり，手がかりを与えにくい</p>
+            <p>答えが毎回わずかに変わり，<span class="nb">手がかりを</span>与えにくい</p>
           </div>
         </div>
-        <div class="flow-loop" aria-hidden="true"></div>
-        <p class="flow-loop-label">↺ AIの答えを手がかりに画像を変え，また送る．これを何千回も繰り返す</p>
-        <figcaption>ノイズは説明のために描いたもので，実際のノイズとは異なります．</figcaption>
+        <p class="flow-loop-label">AIの答えを手がかりに画像を変え，また送る．これを何千回も繰り返す</p>
+        <figcaption>ノイズと答えの棒は説明のために描いたもので，実際のものとは異なります．</figcaption>
       </figure>
 
       <div class="row" id="result">
