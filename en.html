@@ -262,18 +262,18 @@
         <li>
           <div class="work-text">
           <h3><a href="https://github.com/yuichiro-yokote/kagoshima-ai-guide">Kagoshima AI Guide</a> <span class="role">Team of 4</span></h3>
-          <p>A web app for tourists visiting Kagoshima that combines a chat with AI and a map. When you tell it your route and free time, the AI picks places to stop by and shows them on the map. It can also show the area where ash from Sakurajima may fall, based on the wind direction. We built it at a university hackathon in June 2026. I was responsible for the AI recommendations and for integrating each member's features into one app.</p>
-          <p class="tech">Next.js, TypeScript, Claude API, Leaflet</p>
+          <p>A web app for tourists visiting Kagoshima that combines a chat with AI and a map. Tell it where you want to go or what you feel like doing, and the AI picks places and shows them as photo cards and on the map. It can also find places to stop by along your route in the time you have. We built it at a university hackathon in June 2026, where I was responsible for the AI recommendations and for integrating each member's features into one app. After the event, I redesigned the interface and the way places are chosen: the app now narrows down places that suit the weather and your companions before passing them to the AI. I used a set of test questions to confirm that its picks fit the requests better than before.</p>
+          <p class="tech">Next.js, TypeScript, Claude API, Google Maps</p>
           <p class="links"><a href="https://kagoshima-ai-guide.vercel.app/">Live app (Japanese)</a> ／ <a href="https://github.com/yuichiro-yokote/kagoshima-ai-guide">GitHub</a></p>
           </div>
           <figure class="demo">
             <a href="https://kagoshima-ai-guide.vercel.app/">
               <picture>
                 <source srcset="img/kagoshima-ai-guide-still.webp" media="(prefers-reduced-motion: reduce)">
-                <img src="img/kagoshima-ai-guide-demo.webp" width="960" height="640" loading="lazy" alt="Using Kagoshima AI Guide. Asked in the chat how to get to Sakurajima, the AI writes an answer and marks recommended places on the map, then the possible ashfall area from Sakurajima is shown">
+                <img src="img/kagoshima-ai-guide-demo.webp" width="960" height="640" loading="lazy" alt="Using Kagoshima AI Guide. After tapping the rainy-day button, the AI shows indoor places as photo cards and numbered pins on the map, then the route to the chosen place and spots along the way">
               </picture>
             </a>
-            <figcaption>Asking the live app "How do I get to Sakurajima?" in Japanese, then turning on the ashfall simulation (screen recording, about 30 seconds)</figcaption>
+            <figcaption>The live app: asking for rainy-day ideas with one tap, then showing the route and places along the way (actual screen recording)</figcaption>
           </figure>
         </li>
         <li>
