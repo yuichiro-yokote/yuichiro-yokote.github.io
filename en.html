@@ -78,6 +78,23 @@
       <div><p>Image recognition AI can give a wrong answer when tiny noise, invisible to people, is added to an image. This is a threat even to everyday AI such as face authentication and in-vehicle cameras. In real services the model's architecture and its learned weights are usually not public, but an attacker can still send slightly modified images many times and build the noise step by step, using the answers as clues. Many existing defenses assume knowledge of the model's architecture and weights, or retraining of the model, which makes them hard to apply to models already in operation. My research therefore aims at a defense that blocks attacks by processing the input alone, without retraining the model.</p></div>
       </div>
 
+      <div class="row" id="demo">
+      <h3>Try the attack</h3>
+      <div>
+      <p>I built a demo that runs these attacks in the browser. It launches two representative attacks, Square Attack and HopSkipJump, on a publicly available image recognition model and shows the answer changing. You can also turn on a defense that adds random noise to the input and compare the results.</p>
+      <figure class="demo wide">
+        <a href="https://yuichiro-yokote.github.io/query-attack-demo/">
+          <picture>
+            <source srcset="img/query-attack-still.webp" media="(prefers-reduced-motion: reduce)">
+            <img src="img/query-attack-demo.webp" width="900" height="606" loading="lazy" alt="The demo screen. As a photo of a stop sign is changed little by little, the model's answer turns from &quot;street sign&quot; to &quot;barbershop&quot;. With a defense that adds random noise, the answer stays &quot;street sign&quot; under the same attack">
+          </picture>
+        </a>
+        <figcaption>An attack on a stop sign, without and then with the defense (actual screen, sped up). The defense in the demo comes from a published paper and is not my method described below.</figcaption>
+      </figure>
+      <p class="links"><a href="https://yuichiro-yokote.github.io/query-attack-demo/">Open the demo (in Japanese)</a></p>
+      </div>
+      </div>
+
       <div class="row">
       <h3>Approach</h3>
       <div><p>I prepare one defensive noise pattern, shared by all images, in advance using evolutionary computation (an optimization method inspired by biological evolution). Each time an image is sent, the pattern is placed at a different position on the image before it is passed to the model. Because the answer changes slightly every time, even for the same image, the attacker gets fewer clues about how to change the attack noise to push the answer toward a wrong one. The defense only adds noise to the input, so the protected model does not need to be rebuilt.</p></div>

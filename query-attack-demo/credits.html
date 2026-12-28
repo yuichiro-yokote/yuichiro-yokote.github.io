@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>出典と条件｜画像認識AIをだましてみる</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23faf7f0'/><rect x='5' y='5' width='22' height='22' fill='%2322262b'/><rect x='15' y='9' width='8' height='8' fill='%23c83c6e'/></svg>">
+<meta name="theme-color" content="#faf7f0">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bar"><a class="bar-name" href="https://yuichiro-yokote.github.io/">横手 優一郎</a><a class="bar-link" href="./">デモに戻る</a></div>
+<header class="wrap hero"><div><h1>出典と条件</h1></div></header>
+<main class="wrap">
+<section><h2>写真</h2>
+  <p>どれも Wikimedia Commons で配布されている、CC0 またはパブリックドメインの写真です。正方形に切り抜き、224×224画素に縮めています。</p>
+  <ul>
+    <li>assets/ambulance.png<br>元の写真：<a href="https://commons.wikimedia.org/wiki/File:Moscow,_Gazelle_Next_ambulance_with_black_plates,_Sept_2025_01.jpg">Moscow, Gazelle Next ambulance with black plates, Sept 2025 01</a><br>作者：Retired electrician<br>条件：CC0</li>
+    <li>assets/stop-sign.png<br>元の写真：<a href="https://commons.wikimedia.org/wiki/File:AbenakisStopSign.JPG">AbenakisStopSign</a><br>作者：Pegase1972<br>条件：パブリックドメイン</li>
+    <li>assets/school-bus.png<br>元の写真：<a href="https://commons.wikimedia.org/wiki/File:Government_operated_Indian_school_school_bus_in_the_United_States.jpg">Government operated Indian school school bus in the United States</a><br>作者：United States Department of the Interior<br>条件：パブリックドメイン</li>
+    <li>assets/panda.png<br>元の写真：<a href="https://commons.wikimedia.org/wiki/File:A_Panda_eating.jpg">A Panda eating</a><br>作者：PhotoStockEditor<br>条件：パブリックドメイン</li>
+    <li>assets/dog.png<br>元の写真：<a href="https://commons.wikimedia.org/wiki/File:Golden-retriever-dog.jpg">Golden-retriever-dog</a><br>作者：Karen Arnold<br>条件：CC0</li>
+    <li>assets/banana.png<br>元の写真：<a href="https://commons.wikimedia.org/wiki/File:Banana.arp.750pix.jpg">Banana.arp.750pix</a><br>作者：Adrian Pingstone<br>条件：パブリックドメイン</li>
+  </ul>
+  <p>スクールバスの写真は、ナンバープレートをぼかしています。</p>
+</section>
+<section><h2>絵</h2>
+  <p>assets/attacker.webp と assets/ai.webp（攻撃者とAIの絵）は、作者の<a href="https://yuichiro-yokote.github.io/">自己紹介サイト</a>の絵です。</p>
+</section>
+<section><h2>モデル・プログラム・字体</h2>
+  <ul>
+    <li>model/mobilenetv2-12.onnx<br>内容：<a href="https://github.com/onnx/models/tree/main/validated/vision/classification/mobilenet">ONNX Model Zoo</a> の MobileNet v2-1.0（ImageNet で学習済み）<br>条件：<a href="licenses/onnx-models-Apache-2.0.txt">Apache License 2.0</a></li>
+    <li>vendor/<br>内容：<a href="https://github.com/microsoft/onnxruntime">ONNX Runtime Web</a> 1.31.1<br>条件：<a href="licenses/onnxruntime-MIT.txt">MIT License</a></li>
+    <li>src/labels.js の英語名<br>内容：ONNX Model Zoo の synset.txt<br>条件：<a href="licenses/onnx-models-Apache-2.0.txt">Apache License 2.0</a></li>
+    <li>fonts/noto-sans-jp.woff2<br>内容：<a href="https://github.com/google/fonts/tree/main/ofl/notosansjp">Noto Sans JP</a> から、画面に出る文字だけを抜き出したもの<br>条件：<a href="licenses/noto-sans-jp-OFL.txt">SIL Open Font License 1.1</a></li>
+  </ul>
+  <p>日本語のクラス名は、このデモのために付けたものです。公式の訳ではありません。</p>
+</section>
+</main>
+</body>
+</html>

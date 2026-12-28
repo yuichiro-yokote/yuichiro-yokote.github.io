@@ -166,6 +166,8 @@ tbody tr:last-child > * { color: var(--text); font-weight: 700; }
 .tech { font-size: 0.8125rem; color: var(--muted); }
 .demo img, .shot img, .photo img { display: block; width: 100%; height: auto; border-radius: 8px; }
 .demo, .shot, .photo { margin-top: 4px; }
+.demo.wide { margin: 14px 0 10px; }
+.demo.wide img { border: 1px solid var(--line); }
 figcaption { margin-top: 6px; font-size: 0.75rem; line-height: 1.6; color: var(--muted); }
 
 /* スキル・経歴 */

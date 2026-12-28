@@ -1,0 +1,1 @@
+export default[{src:"assets/ambulance.png",alt:"救急車"},{src:"assets/stop-sign.png",alt:"一時停止の標識"},{src:"assets/school-bus.png",alt:"スクールバス"},{src:"assets/panda.png",alt:"パンダ"},{src:"assets/dog.png",alt:"犬"},{src:"assets/banana.png",alt:"バナナ"}];

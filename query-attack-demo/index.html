@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>画像認識AIをだましてみる｜クエリ型の敵対的攻撃デモ</title>
+<meta name="description" content="Square AttackとHopSkipJumpをブラウザの中で動かし、画像認識AIの答えが変わっていく様子を見られるデモ">
+<meta property="og:type" content="website">
+<meta property="og:title" content="画像認識AIをだましてみる">
+<meta property="og:description" content="Square AttackとHopSkipJumpをブラウザの中で動かし、画像認識AIの答えが変わっていく様子を見られるデモ">
+<meta property="og:url" content="https://yuichiro-yokote.github.io/query-attack-demo/">
+<meta property="og:image" content="https://yuichiro-yokote.github.io/query-attack-demo/docs/screenshot.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23faf7f0'/><rect x='5' y='5' width='22' height='22' fill='%2322262b'/><rect x='15' y='9' width='8' height='8' fill='%23c83c6e'/></svg>">
+<meta name="theme-color" content="#faf7f0">
+<link rel="preload" href="fonts/noto-sans-jp.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="bar"><a class="bar-name" href="https://yuichiro-yokote.github.io/">横手 優一郎</a><a class="bar-link" href="https://yuichiro-yokote.github.io/#research">研究の紹介</a></div>
+<nav class="toc" aria-label="ページ内リンク"><a href="#demo">試す</a><a href="#how">攻撃のしくみ</a><a href="#why">なぜ問題か</a><a href="#defense">ノイズで守る</a><a href="#result">試した結果</a><a href="#scope">デモの範囲</a><a href="#papers">論文</a></nav>
+<header class="wrap hero">
+  <div><h1>画像認識AIをだましてみる</h1>
+  <p>写真をほんの少し変えるだけで、AIの答えが変わることがあります。その変え方は、AIの中身を知らなくても、画像を見せて答えを聞くことを繰り返せば見つかります。代表的な2つの攻撃と、それを防ぐ方法を、本物のAIで試せます。</p></div>
+  <canvas id="fig" role="img" aria-label="ドットで描いた絵。ノイズの看板を持った攻撃者がAIに画像を送り、AIが答えを返している"></canvas>
+</header>
+<main class="wrap">
+<section id="demo"><h2>試す</h2>
+  <div class="setup">
+    <span class="k" id="kPhoto">写真</span>
+    <fieldset aria-labelledby="kPhoto"><div id="photos"><button type="button" id="own" aria-pressed="false">自分の写真を使う</button></div><input type="file" id="file" accept="image/*" hidden></fieldset>
+    <span class="k" id="kMethod">攻撃の方法</span>
+    <fieldset aria-labelledby="kMethod"><div class="methods">
+      <label><input type="radio" name="method" value="square" checked><b>Square Attack</b><span>AIの答えと確信度が見えるとき</span></label>
+      <label><input type="radio" name="method" value="hsja"><b>HopSkipJump</b><span>AIの答えしか見えないとき</span></label>
+    </div></fieldset>
+    <span class="k" id="kDefense">防御</span>
+    <fieldset aria-labelledby="kDefense"><div class="methods" id="defenses">
+      <label><input type="radio" name="defense" value="none" checked><b>なし</b><span>画像をそのままAIに渡す</span></label>
+      <label><input type="radio" name="defense" value="noise"><b>ランダムノイズ</b><span>AIに届くたびに、違うノイズを足す</span></label>
+    </div></fieldset>
+    <label class="k" for="eps" id="epsKey">変化の上限</label>
+    <div id="epsBox"><select id="eps"><option value="4">±4</option><option value="8" selected>±8</option><option value="16">±16</option></select><span class="note">1画素あたり、256段階のうち</span></div>
+    <label class="k" for="limit" id="limitKey" hidden>回数の上限</label>
+    <div id="limitBox" hidden><select id="limit"><option value="1000">1,000回</option><option value="3000" selected>3,000回</option><option value="10000">10,000回</option></select><span class="note">AIに画像を見せる回数（クエリ数）</span></div>
+  </div>
+  <div class="go"><button type="button" id="start" disabled>攻撃する</button><p id="state">AIを読み込んでいます（約45MB）。</p></div>
+
+  <p id="verdict" aria-live="polite"></p>
+
+  <div class="stage">
+    <div>
+      <h3>元の写真</h3>
+      <div class="pic"><canvas id="orig" role="img" aria-label="元の写真"></canvas></div>
+      <div class="under"><p class="sees" id="origSees">AIの答え</p><ul class="ans" id="origAns"></ul></div>
+    </div>
+    <div>
+      <h3 id="nowName">AIに見せている画像</h3>
+      <div class="pic"><canvas id="now" role="img" aria-label="AIに見せている画像"></canvas><div id="mark" hidden></div></div>
+      <button type="button" id="hold" disabled>押している間、元の写真</button>
+      <div class="under">
+        <p class="sees" id="sees"></p>
+        <ul class="ans" id="nowAns"></ul>
+        <div id="labelOnly" hidden><p id="only"></p><div id="dots" aria-hidden="true"></div><p class="key"><i></i>元と同じ<i class="y"></i>違う（最近の96回）</p></div>
+      </div>
+    </div>
+    <div>
+      <h3>加えた変化</h3>
+      <div class="pic"><canvas id="diff" role="img" aria-label="加えた変化を強めて表示した図"></canvas></div>
+      <div class="under"><p class="sees" id="gain"></p><p class="ct" id="chartTitle"></p><div class="chart" id="chart"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="how"><h2>攻撃のしくみ</h2>
+  <h3>Square Attack</h3>
+    <p>写真の上に小さな四角を置き、その中の色をわずかに変えてAIに見せます。元の答えの確信度が下がれば残し、下がらなければ捨てます。これを、四角を小さくしながら、答えが変わるまで繰り返します。</p>
+    <p>1画素ごとの変化の大きさには上限があります。写真全体に薄い模様が乗りますが、何が写っているかは人には変わらず分かります。</p>
+  <h3>HopSkipJump</h3>
+    <p>別の答えになる砂嵐の画像から始めて、別の答えのままでいられるところまで元の写真に近づけます。その境目に着いたら、小さなノイズを足した画像を何枚も見せ、どちらへ動かすとまちがえやすいかを調べます。</p>
+    <p>「進む」「境目まで戻る」を繰り返すと、見た目は元の写真に近いのに、答えだけが違う画像になります。確信度を隠していても成り立つ攻撃です。</p>
+</section>
+
+<section id="why"><h2>なぜ問題になるのか</h2>
+  <p>どちらの攻撃も、AIの設計図や学習データを必要としません。画像を送ると答えが返ってくるサービスであれば、同じ条件がそろいます。写真の検査、本人確認、車の周囲の認識のように、AIの答えをそのまま次の判断に使う場面では、人が見ても気づきにくい間違いが結果に直結します。</p>
+  <p>一方で、この攻撃には弱点もあります。</p>
+  <ul>
+    <li>少しずつ違う画像を何百回、何千回と送る必要があるため、回数の制限や、似た画像が続くことの検知が手がかりになります。</li>
+    <li>確信度を返さないようにすると、必要な回数は増えます。ただし、HopSkipJumpのように、それだけでは防げない攻撃があります。</li>
+    <li>AIへの入力に毎回違うノイズを足し、攻撃する側から見た答えを不安定にする守り方も研究されています。このデモで試せるのも、この守り方です。</li>
+  </ul>
+</section>
+
+<section id="defense"><h2>ノイズで守る</h2>
+  <p>どちらの攻撃も、画像を少し変えたときに答えがどう動くかを手がかりにしています。そこで、AIに画像が届くたびに、新しいランダムなノイズを全体にうすく足します。同じ画像でも答えが毎回わずかに変わるので、攻撃する側は手がかりをつかみにくくなります。画像に足すだけなので、AIを作り直す必要はありません。</p>
+  <p>このデモでは、<a href="https://arxiv.org/abs/2104.11470">Random Noise Defense</a>という論文の方法を使います。ノイズの大きさは論文と同じで、256段階のうち標準偏差で約5です。</p>
+  <p>万能ではありません。ノイズを大きくすると、攻撃されていない写真でもAIがまちがえやすくなります。また、同じ画像を何回も見せて答えを平均すれば、手がかりを取り戻しやすくなります。その分だけ攻撃に必要な回数は増えます。このデモの攻撃は、平均をとらない元の形のままです。</p>
+  <p>作者は大学院で、足すノイズのほうを設計する守り方を研究しています。くわしくは<a href="https://www.jstage.jst.go.jp/article/pjsai/JSAI2026/0/JSAI2026_1M5GS11x04/_article/-char/ja/">人工知能学会全国大会の予稿</a>をご覧ください。その方法は、このデモには入れていません。</p>
+</section>
+
+<section id="result"><h2>この6枚で試した結果</h2>
+  <!--RESULT-->
+  <p>どの攻撃も、乱数の種を変えて3回ずつ試しました。</p>
+  <h3>防御なし</h3>
+  <p>72回の攻撃は、すべて答えを変えることに成功しました。表は3回の真ん中の値です。</p>
+  <div class="scroll"><table><thead><tr><th>写真</th><th class="num">Square ±4</th><th class="num">Square ±8</th><th class="num">Square ±16</th><th class="num">HopSkipJump 1,000回</th><th class="num">HopSkipJump 3,000回</th></tr></thead><tbody>
+  <tr><td>救急車</td><td class="num">707回</td><td class="num">227回</td><td class="num">28回</td><td class="num">18.6</td><td class="num">9.0</td></tr>
+  <tr><td>一時停止の標識</td><td class="num">798回</td><td class="num">216回</td><td class="num">77回</td><td class="num">41.8</td><td class="num">21.7</td></tr>
+  <tr><td>スクールバス</td><td class="num">112回</td><td class="num">22回</td><td class="num">1回</td><td class="num">48.5</td><td class="num">23.4</td></tr>
+  <tr><td>パンダ</td><td class="num">1,104回</td><td class="num">219回</td><td class="num">134回</td><td class="num">14.9</td><td class="num">6.4</td></tr>
+  <tr><td>犬</td><td class="num">3,906回</td><td class="num">168回</td><td class="num">36回</td><td class="num">37.4</td><td class="num">12.3</td></tr>
+  <tr><td>バナナ</td><td class="num">471回</td><td class="num">109回</td><td class="num">26回</td><td class="num">22.3</td><td class="num">11.3</td></tr>
+  </tbody></table></div>
+  <p>Square Attackの列は、答えが変わるまでのクエリ数です。HopSkipJumpの列は、そのクエリ数を使った時点で残っている変化の大きさ（256段階のうち、1画素あたりの平均的な値）で、小さいほど元の写真に近い画像です。標識やスクールバスのように、3,000回ではまだ砂嵐が目に見える写真もあります。</p>
+  <h3>ランダムノイズあり</h3>
+  <p>攻撃していない写真は、ノイズを足して150回ずつ見せても、6枚とも答えが変わりませんでした。</p>
+  <div class="scroll"><table><thead><tr><th>写真</th><th class="num">Square ±4</th><th class="num">Square ±8</th><th class="num">Square ±16</th><th class="num">HopSkipJump 残った変化</th><th class="num">HopSkipJump 元の答え</th></tr></thead><tbody>
+  <tr><td>救急車</td><td class="num">0 / 3</td><td class="num">0 / 3</td><td class="num">3 / 3</td><td class="num">30.9</td><td class="num">15 / 50</td></tr>
+  <tr><td>一時停止の標識</td><td class="num">0 / 3</td><td class="num">0 / 3</td><td class="num">0 / 3</td><td class="num">62.4</td><td class="num">14 / 50</td></tr>
+  <tr><td>スクールバス</td><td class="num">0 / 3</td><td class="num">1 / 3</td><td class="num">3 / 3</td><td class="num">54.2</td><td class="num">13 / 50</td></tr>
+  <tr><td>パンダ</td><td class="num">0 / 3</td><td class="num">0 / 3</td><td class="num">1 / 3</td><td class="num">33.0</td><td class="num">22 / 50</td></tr>
+  <tr><td>犬</td><td class="num">0 / 3</td><td class="num">0 / 3</td><td class="num">1 / 3</td><td class="num">48.6</td><td class="num">8 / 50</td></tr>
+  <tr><td>バナナ</td><td class="num">0 / 3</td><td class="num">0 / 3</td><td class="num">1 / 3</td><td class="num">44.9</td><td class="num">22 / 50</td></tr>
+  </tbody></table></div>
+  <p>Square Attackの列は、2,500回以内に一度でも違う答えが出た攻撃の数です。防御なしを同じ2,500回で数えると、±4は18回中15回、±8は18回、±16は18回でした。ノイズを足すと、0回、1回、9回になります。変化の小さい攻撃はほぼ止まりましたが、±16では半分が破られています。</p>
+  <p>HopSkipJumpは、クエリ数3,000回の結果です。どの写真でも違う答えは出ましたが、残った変化は防御なしの2.3〜5.1倍で、砂嵐がはっきり見えます。右端の列は、できた画像をもう50回見せたときに、元の答えが出た回数です。足すノイズによって答えが変わるため、同じ画像でも元の答えに戻ることがあります。</p>
+  <p>この写真6枚と、このAIでの結果です。写真やAIが変われば、守れる割合も変わります。</p>
+<!--/RESULT-->
+</section>
+
+<section id="scope"><h2>このデモの範囲</h2>
+  <ul>
+    <li>攻撃の相手は、このページと一緒に読み込んだ MobileNetV2 です。1000種類の物を見分ける公開モデルで、スマートフォンでも動く小さなものです。ほかのAIでは、必要な回数も結果も変わります。</li>
+    <li>計算はすべて端末の中で行います。選んだ写真をどこかへ送ることはありません。</li>
+    <li>画像データを直接書き換える攻撃です。印刷した物をカメラで撮る場合は、別の工夫が必要になるため扱っていません。</li>
+    <li>写真は中央を正方形に切り抜き、AIの入力と同じ224×224画素に縮めています。結果の画像も256段階に丸めてから、答えを確かめています。</li>
+  </ul>
+</section>
+
+<section id="papers"><h2>参考にした論文</h2>
+  <ul>
+    <li>Andriushchenko et al., <a href="https://arxiv.org/abs/1912.00049">Square Attack: a query-efficient black-box adversarial attack via random search</a>, ECCV 2020</li>
+    <li>Chen, Jordan, Wainwright, <a href="https://arxiv.org/abs/1904.02144">HopSkipJumpAttack: A Query-Efficient Decision-Based Attack</a>, IEEE S&amp;P 2020</li>
+    <li>横手, 堀之内, 秋本, 森本, 小野, <a href="https://www.jstage.jst.go.jp/article/pjsai/JSAI2026/0/JSAI2026_1M5GS11x04/_article/-char/ja/">再攻撃型敵対的防御における普遍的防御摂動の設計と特性解析</a>, 人工知能学会全国大会 2026（作者の研究）</li>
+    <li>Sandler et al., <a href="https://arxiv.org/abs/1801.04381">MobileNetV2: Inverted Residuals and Linear Bottlenecks</a>, CVPR 2018</li>
+    <li>Qin et al., <a href="https://arxiv.org/abs/2104.11470">Random Noise Defense Against Query-Based Black-Box Attacks</a>, NeurIPS 2021</li>
+  </ul>
+</section>
+</main>
+<footer class="wrap"><p><span>作者：横手 優一郎</span><a href="https://yuichiro-yokote.github.io/">自己紹介</a><a href="credits.html">写真・モデル・字体の出典</a></p></footer>
+<script type="module" src="src/deco.js"></script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
